@@ -107,7 +107,7 @@
 107|
 108|const api = (p, opt = {}) => fetch("https://photospicker.googleapis.com/v1/" + p, {
 109|  ...opt,
-110|  headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", ...(opt.headers || {}) }
+110|  headers: { Authorization: "Bearer " + token, ...(opt.body ? { "Content-Type": "application/json" } : {}), ...(opt.headers || {}) }
 111|});
 112|
 113|async function shrink(buf, mime) {
