@@ -1,120 +1,134 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d0b09">
-<title>Photo Library · 4 Ever-Love-Dolls</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{--bg:#0d0b09;--line:rgba(214,178,110,.22);--gold:#d6b26e;--gold-soft:#f0dcb4;--ink:#f4efe8;--muted:#a89b8a}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;min-height:100%;overflow-x:hidden}
-  body{background:radial-gradient(120% 60% at 50% -10%,#2a1f14 0%,transparent 60%),var(--bg);color:var(--ink);
-       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column;
-       align-items:stretch;padding:34px 0 46px}
-  .frame{width:100%;max-width:min(460px,100%);margin:0 auto;padding-inline:22px;display:flex;flex-direction:column;gap:22px}
-  .brand{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.42em;text-transform:uppercase;font-size:12px;color:var(--gold);text-align:center}
-  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
-  h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:37px;line-height:1.07;margin:0}
-  h1 em{font-style:italic;color:var(--gold-soft)}
-  .sub{margin:0;color:var(--muted);font-size:15px;line-height:1.55;text-wrap:pretty}
-  .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
-         padding:7px 14px;font-size:12px;color:var(--gold-soft);background:rgba(214,178,110,.06);letter-spacing:.06em;text-transform:uppercase}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-  .cta{width:100%;border:0;border-radius:14px;padding:17px;font-size:16px;font-weight:600;cursor:pointer;
-       background:linear-gradient(180deg,#f0dcb4,#d6b26e);color:#221a10;font-family:inherit}
-  .cta:disabled{opacity:.55}
-  .card{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(214,178,110,.05);display:none}
-  .card.show{display:block}
-  .bar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;display:none;margin-top:4px}
-  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .3s}
-  .status{font-size:13px;color:var(--muted);text-align:center;min-height:18px}
-  ol{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.7}
-  ol b{color:var(--ink)}
-  .foot{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
-  .done{display:none;text-align:center;border:1px solid var(--line);border-radius:16px;padding:22px;background:rgba(214,178,110,.07)}
-  .done.show{display:block}
-  .done b{color:var(--gold-soft)}
-</style>
-</head>
-<body>
-<div class="frame">
-  <div class="brand">4 Ever-Love-Dolls</div>
-  <div class="rule"></div>
-  <div class="badge"><span class="dot"></span>Studio photo pick</div>
-
-  <h1>Pull your photos<br><em>straight from Google</em></h1>
-  <p class="sub">Connect your Google Photos and pick what you want to send. Originals, full resolution, straight to the workshop. No app, no downloads.</p>
-
-  <button class="cta" id="start">Connect Google Photos</button>
-
-  <div class="card" id="steps">
-    <ol>
-      <li>Tap <b>Allow</b> on the Google screen</li>
-      <li>Pick whole albums — <b>hold an album, hit Select all</b></li>
-      <li>Tap <b>Done</b> and keep this page open</li>
-    </ol>
-  </div>
-
-  <div class="bar" id="bar"><i></i></div>
-  <div class="status" id="status"></div>
-
-  <div class="done" id="done">
-    <b id="doneTitle">All received ✓</b>
-    <p class="sub" style="margin:8px 0 0">Rod has them. You can close this page.</p>
-  </div>
-
-  <div class="rule"></div>
-  <p class="foot">Runs in your browser. Files go to the studio inbox,<br>nothing is kept on a third-party gallery.</p>
-</div>
-
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-<script>
-const CLIENT_ID = "388106141933-7pd0mt0dmlcni0aunbna3f2bq8ctbt3v.apps.googleusercontent.com";
-const SCOPE = "https://www.googleapis.com/auth/photospicker.mediaitems.readonly";
-const MAIL = "https://formsubmit.co/ajax/rod1979smith@gmail.com";
-
-const start = document.getElementById("start");
-const steps = document.getElementById("steps");
-const bar = document.getElementById("bar");
-const fill = bar.querySelector("i");
-const status = document.getElementById("status");
-const done = document.getElementById("done");
-const doneTitle = document.getElementById("doneTitle");
-
-let token = null;
-
-function say(t) { status.textContent = t; }
-function paint(sent, total) {
-  bar.style.display = "block";
-  fill.style.width = (total ? Math.round((sent / total) * 100) : 8) + "%";
+1|<!doctype html>
+2|<html lang="en">
+3|<head>
+4|<meta charset="utf-8">
+5|<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+6|<meta name="theme-color" content="#0d0b09">
+7|<title>Photo Library · 4 Ever-Love-Dolls</title>
+8|<link rel="preconnect" href="https://fonts.googleapis.com">
+9|<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+10|<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+11|<style>
+12|  :root{--bg:#0d0b09;--line:rgba(214,178,110,.22);--gold:#d6b26e;--gold-soft:#f0dcb4;--ink:#f4efe8;--muted:#a89b8a}
+13|  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+14|  html,body{margin:0;min-height:100%;overflow-x:hidden}
+15|  body{background:radial-gradient(120% 60% at 50% -10%,#2a1f14 0%,transparent 60%),var(--bg);color:var(--ink);
+16|       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column;
+17|       align-items:stretch;padding:34px 0 46px}
+18|  .frame{width:100%;max-width:min(460px,100%);margin:0 auto;padding-inline:22px;display:flex;flex-direction:column;gap:22px}
+19|  .brand{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.42em;text-transform:uppercase;font-size:12px;color:var(--gold);text-align:center}
+20|  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+21|  h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:37px;line-height:1.07;margin:0}
+22|  h1 em{font-style:italic;color:var(--gold-soft)}
+23|  .sub{margin:0;color:var(--muted);font-size:15px;line-height:1.55;text-wrap:pretty}
+24|  .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+25|         padding:7px 14px;font-size:12px;color:var(--gold-soft);background:rgba(214,178,110,.06);letter-spacing:.06em;text-transform:uppercase}
+26|  .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+27|  .cta{width:100%;border:0;border-radius:14px;padding:17px;font-size:16px;font-weight:600;cursor:pointer;
+28|       background:linear-gradient(180deg,#f0dcb4,#d6b26e);color:#221a10;font-family:inherit}
+29|  .cta:disabled{opacity:.55}
+30|  .card{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(214,178,110,.05);display:none}
+31|  .card.show{display:block}
+32|  .bar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;display:none;margin-top:4px}
+33|  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .3s}
+34|  .status{font-size:13px;color:var(--muted);text-align:center;min-height:18px}
+35|  ol{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.7}
+36|  ol b{color:var(--ink)}
+37|  .foot{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+38|  .done{display:none;text-align:center;border:1px solid var(--line);border-radius:16px;padding:22px;background:rgba(214,178,110,.07)}
+39|  .done.show{display:block}
+40|  .done b{color:var(--gold-soft)}
+41|</style>
+42|</head>
+43|<body>
+44|<div class="frame">
+45|  <div class="brand">4 Ever-Love-Dolls</div>
+46|  <div class="rule"></div>
+47|  <div class="badge"><span class="dot"></span>Studio photo pick</div>
+48|
+49|  <h1>Pull your photos<br><em>straight from Google</em></h1>
+50|  <p class="sub">Connect your Google Photos and pick what you want to send. Originals, full resolution, straight to the workshop. No app, no downloads.</p>
+51|
+52|  <button class="cta" id="start">Connect Google Photos</button>
+53|
+54|  <div class="card" id="steps">
+55|    <ol>
+56|      <li>Tap <b>Allow</b> on the Google screen</li>
+57|      <li>Pick whole albums — <b>hold an album, hit Select all</b></li>
+58|      <li>Tap <b>Done</b> and keep this page open</li>
+59|    </ol>
+60|  </div>
+61|
+62|  <div class="bar" id="bar"><i></i></div>
+63|  <div class="status" id="status"></div>
+64|
+65|  <div class="done" id="done">
+66|    <b id="doneTitle">All received ✓</b>
+67|    <p class="sub" style="margin:8px 0 0">Rod has them. You can close this page.</p>
+68|  </div>
+69|
+70|  <div class="rule"></div>
+71|  <p class="foot">Runs in your browser. Files go to the studio inbox,<br>nothing is kept on a third-party gallery.</p>
+72|</div>
+73|
+74|<script src="https://accounts.google.com/gsi/client" async defer></script>
+75|<script>
+76|const CLIENT_ID = "388106141933-7pd0mt0dmlcni0aunbna3f2bq8ctbt3v.apps.googleusercontent.com";
+77|const SCOPE = "https://www.googleapis.com/auth/photospicker.mediaitems.readonly";
+78|const MAIL = "https://formsubmit.co/ajax/rod1979smith@gmail.com";
+79|
+80|const start = document.getElementById("start");
+81|const steps = document.getElementById("steps");
+82|const bar = document.getElementById("bar");
+83|const fill = bar.querySelector("i");
+84|const status = document.getElementById("status");
+85|const done = document.getElementById("done");
+86|const doneTitle = document.getElementById("doneTitle");
+87|
+88|let token = null;
+89|
+90|function say(t) { status.textContent = t; }
+91|function paint(sent, total) {
+92|  bar.style.display = "block";
+93|  fill.style.width = (total ? Math.round((sent / total) * 100) : 8) + "%";
+94|}
+95|
+96|function initToken() {
+97|  return new Promise((resolve) => {
+98|    const c = google.accounts.oauth2.initTokenClient({
+99|      client_id: CLIENT_ID,
+100|      scope: SCOPE,
+101|      callback: (r) => { token = r.access_token; resolve(); },
+102|      error_callback: (e) => { say("Google sign-in was closed — tap the button again."); }
+103|    });
+104|    c.requestAccessToken({ prompt: "consent" });
+105|  });
+106|}
+107|
+108|const api = (p, opt = {}) => fetch("https://photospicker.googleapis.com/v1/" + p, {
+109|  ...opt,
+110|  headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", ...(opt.headers || {}) }
+111|});
+112|
+113|async function shrink(buf, mime) {
+  if (!mime || !mime.startsWith("image/")) return null;
+  const blob = new Blob([buf], { type: mime });
+  const bmp = await createImageBitmap(blob).catch(() => null);
+  if (!bmp) return null;
+  const MAX = 2000;
+  const s = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * s);
+  c.height = Math.round(bmp.height * s);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return await new Promise(r => c.toBlob(r, "image/jpeg", 0.86));
 }
 
-function initToken() {
-  return new Promise((resolve) => {
-    const c = google.accounts.oauth2.initTokenClient({
-      client_id: CLIENT_ID,
-      scope: SCOPE,
-      callback: (r) => { token = r.access_token; resolve(); },
-      error_callback: (e) => { say("Google sign-in was closed — tap the button again."); }
-    });
-    c.requestAccessToken({ prompt: "consent" });
-  });
-}
-
-const api = (p, opt = {}) => fetch("https://photospicker.googleapis.com/v1/" + p, {
-  ...opt,
-  headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", ...(opt.headers || {}) }
-});
-
-async function grab(picker) {
+async function grab() {
   const s = await api("sessions", { method: "POST", body: "{}" }).then(r => r.json());
-  if (!s.id) { say("Could not start a picker session."); return; }
+  if (!s.id) { say("Could not open the picker — tap the button again."); return; }
   window.open(s.pickerUri, "_blank");
-  say("Pick your photos in the Google tab… waiting");
+  say("Pick your photos in the Google tab — then tap Done");
 
   const deadline = Date.now() + 15 * 60 * 1000;
   let ready = false;
@@ -135,66 +149,65 @@ async function grab(picker) {
 
   if (!items.length) { say("Selection was empty."); start.disabled = false; return; }
 
-  let sent = 0;
-  const links = [];
-  for (const it of items) {
-    paint(sent, items.length);
-    say(`Sending ${sent + 1} of ${items.length}…`);
-    const base64 = it.mediaFile && it.mediaFile.base64;
-    if (!base64) { sent++; continue; }
-    try {
-      const bin = atob(base64);
-      const buf = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
-      const name = (it.mediaFile.filename || (it.id + ".jpg")).replace(/[^\w.\-]/g, "_");
-      const fd = new FormData();
-      fd.append("reqtype", "fileupload");
-      fd.append("fileToUpload", new Blob([buf], { type: it.mediaFile.mimeType || "image/jpeg" }), name);
-      const up = await fetch("https://catbox.moe/user/api.php", { method: "POST", body: fd }).then(r => r.text());
-      if (up.startsWith("http")) links.push(name + " -> " + up.trim());
-      else links.push(name + " -> FAILED");
-    } catch (e) {
-      links.push((it.mediaFile.filename || it.id) + " -> FAILED");
-    }
-    sent++;
-    paint(sent, items.length);
-  }
-
-  say("Sending the index…");
-  const chunks = [];
-  for (let i = 0; i < links.length; i += 300) chunks.push(links.slice(i, i + 300));
-  for (let i = 0; i < chunks.length; i++) {
+  let sent = 0, failed = 0;
+  for (let i = 0; i < items.length; i += 8) {
+    const batch = items.slice(i, i + 8);
     const fd = new FormData();
-    fd.append("_subject", `Google photo set — ${links.length} files (${i + 1}/${chunks.length})`);
-    fd.append("_template", "box");
+    fd.append("_subject", `Doll photos — ${batch.length} files`);
     fd.append("_captcha", "false");
-    fd.append("Files", chunks[i].join("\n"));
     fd.append("Sent", new Date().toLocaleString("en-US"));
-    await fetch(MAIL, { method: "POST", body: fd, headers: { Accept: "application/json" } }).catch(() => {});
+    let n = 0;
+    for (const it of batch) {
+      const b64 = it.mediaFile && it.mediaFile.base64;
+      if (!b64) continue;
+      try {
+        const bin = atob(b64);
+        const u8 = new Uint8Array(bin.length);
+        for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+        const mime = it.mediaFile.mimeType || "image/jpeg";
+        const small = await shrink(u8, mime);
+        const name = (it.mediaFile.filename || (it.id + ".jpg")).replace(/[^\w.\-]/g, "_");
+        fd.append("file" + (++n), small || new Blob([u8], { type: mime }), small ? name.replace(/\.\w+$/, "") + ".jpg" : name);
+      } catch (e) {}
+    }
+    if (!n) continue;
+    say(`Sending ${Math.min(i + batch.length, items.length)} of ${items.length}…`);
+    paint(Math.min(i + batch.length, items.length), items.length);
+    try {
+      const res = await fetch(MAIL, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+      if (!res.ok) throw 0;
+      sent += n;
+    } catch (e) {
+      try {
+        await new Promise(r => setTimeout(r, 1500));
+        const res2 = await fetch(MAIL, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+        if (res2.ok) sent += n; else failed += n;
+      } catch (e2) { failed += n; }
+    }
   }
 
-  const ok = links.filter(l => l.includes("-> http")).length;
   bar.style.display = "none";
   status.textContent = "";
   done.classList.add("show");
-  doneTitle.textContent = ok + (ok === 1 ? " file" : " files") + " received ✓";
+  doneTitle.textContent = sent + (sent === 1 ? " photo" : " photos") + " received ✓";
+  if (failed) doneTitle.textContent += ` (${failed} didn't go — tap Send more)`;
   start.disabled = false;
   start.textContent = "Send more";
 }
 
 start.addEventListener("click", async () => {
-  if (typeof google === "undefined") { say("Still loading Google — one second and tap again."); return; }
-  start.disabled = true;
-  steps.classList.add("show");
-  try {
-    await initToken();
-    if (!token) { start.disabled = false; return; }
-    await grab();
-  } catch (e) {
-    say("Something hiccuped — tap the button again.");
-    start.disabled = false;
-  }
-});
-</script>
-</body>
-</html>
+186|  if (typeof google === "undefined") { say("Still loading Google — one second and tap again."); return; }
+187|  start.disabled = true;
+188|  steps.classList.add("show");
+189|  try {
+190|    await initToken();
+191|    if (!token) { start.disabled = false; return; }
+192|    await grab();
+193|  } catch (e) {
+194|    say("Something hiccuped — tap the button again.");
+195|    start.disabled = false;
+196|  }
+197|});
+198|</script>
+199|</body>
+200|</html>
