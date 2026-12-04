@@ -112,7 +112,7 @@
 112|
 113|async function shrink(buf, mime) {
   if (!mime || !mime.startsWith("image/")) return null;
-  const blob = new Blob([buf], { type: mime });
+  const blob = buf instanceof Blob ? buf : new Blob([buf], { type: mime });
   const bmp = await createImageBitmap(blob).catch(() => null);
   if (!bmp) return null;
   const MAX = 2000;
@@ -158,16 +158,16 @@ async function grab() {
     fd.append("Sent", new Date().toLocaleString("en-US"));
     let n = 0;
     for (const it of batch) {
-      const b64 = it.mediaFile && it.mediaFile.base64;
-      if (!b64) continue;
+      const mf = it.mediaFile || {};
+      if (!mf.baseUrl) continue;
       try {
-        const bin = atob(b64);
-        const u8 = new Uint8Array(bin.length);
-        for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
-        const mime = it.mediaFile.mimeType || "image/jpeg";
-        const small = await shrink(u8, mime);
-        const name = (it.mediaFile.filename || (it.id + ".jpg")).replace(/[^\w.\-]/g, "_");
-        fd.append("file" + (++n), small || new Blob([u8], { type: mime }), small ? name.replace(/\.\w+$/, "") + ".jpg" : name);
+        const got = await fetch(mf.baseUrl + "=d", { headers: { Authorization: "Bearer " + token } });
+        if (!got.ok) throw 0;
+        const blob = await got.blob();
+        const mime = mf.mimeType || blob.type || "image/jpeg";
+        const small = await shrink(blob, mime);
+        const name = (mf.filename || (it.id + ".jpg")).replace(/[^\w.\-]/g, "_");
+        fd.append("file" + (++n), small || blob, small ? name.replace(/\.\w+$/, "") + ".jpg" : name);
       } catch (e) {}
     }
     if (!n) continue;
