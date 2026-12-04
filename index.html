@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0b09">
-<title>Photo Library · 4 Ever-Love-Dolls</title>
+<title>Your photo set · 4 Ever-Love-Dolls</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,18 +44,18 @@
 <div class="frame">
   <div class="brand">4 Ever-Love-Dolls</div>
   <div class="rule"></div>
-  <div class="badge"><span class="dot"></span>Studio photo pick</div>
+  <div class="badge"><span class="dot"></span>Private photo link</div>
 
-  <h1>Pull your photos<br><em>straight from Google</em></h1>
-  <p class="sub">Connect your Google Photos and pick what you want to send. Originals, full resolution, straight to the workshop. No app, no downloads.</p>
+  <h1>Send your photos<br><em>straight to the studio</em></h1>
+  <p class="sub">Takes a minute. Pick what you've got and it lands with me in the workshop — no app, no downloading, nothing to keep track of.</p>
 
-  <button class="cta" id="start">Connect Google Photos</button>
+  <button class="cta" id="start">Start my photo set</button>
 
   <div class="card" id="steps">
     <ol>
-      <li>Tap <b>Allow</b> on the Google screen</li>
-      <li>Pick whole albums — <b>hold an album, hit Select all</b></li>
-      <li>Tap <b>Done</b> and keep this page open</li>
+      <li>Use the account you're signed in with</li>
+      <li>Pick your photos — <b>hold an album to grab the lot</b></li>
+      <li>Tap <b>Done</b> — that's it</li>
     </ol>
   </div>
 
@@ -63,12 +63,12 @@
   <div class="status" id="status"></div>
 
   <div class="done" id="done">
-    <b id="doneTitle">All received ✓</b>
-    <p class="sub" style="margin:8px 0 0">Rod has them. You can close this page.</p>
+    <b id="doneTitle">Set received ✓</b>
+    <p class="sub" style="margin:8px 0 0">Thank you — Rod has them now.</p>
   </div>
 
   <div class="rule"></div>
-  <p class="foot">Runs in your browser. Files go to the studio inbox,<br>nothing is kept on a third-party gallery.</p>
+  <p class="foot">Private link, straight to the studio.<br>Nothing is posted publicly.</p>
 </div>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -128,7 +128,7 @@ async function grab() {
   const s = await api("sessions", { method: "POST", body: "{}" }).then(r => r.json());
   if (!s.id) { say("Could not open the picker — tap the button again."); return; }
   window.open(s.pickerUri, "_blank");
-  say("Pick your photos in the Google tab — then tap Done");
+  say("Pick your photos, then tap Done");
 
   const deadline = Date.now() + 15 * 60 * 1000;
   let ready = false;
@@ -171,7 +171,7 @@ async function grab() {
       } catch (e) {}
     }
     if (!n) continue;
-    say(`Sending ${Math.min(i + batch.length, items.length)} of ${items.length}…`);
+    say("Sending…");
     paint(Math.min(i + batch.length, items.length), items.length);
     try {
       const res = await fetch(MAIL, { method: "POST", body: fd, headers: { Accept: "application/json" } });
@@ -189,10 +189,10 @@ async function grab() {
   bar.style.display = "none";
   status.textContent = "";
   done.classList.add("show");
-  doneTitle.textContent = sent + (sent === 1 ? " photo" : " photos") + " received ✓";
-  if (failed) doneTitle.textContent += ` (${failed} didn't go — tap Send more)`;
+  doneTitle.textContent = "Set received ✓";
+  if (failed) doneTitle.textContent = "Mostly sent — tap Send more to retry";
   start.disabled = false;
-  start.textContent = "Send more";
+  start.textContent = "Send more photos";
 }
 
 start.addEventListener("click", async () => {
