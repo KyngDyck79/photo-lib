@@ -142,7 +142,7 @@ async function grab() {
   say("Reading your selection…");
   let items = [], pageToken = "";
   do {
-    const r = await api("sessions/" + s.id + "/mediaItems?pageSize=100" + (pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : "")).then(r => r.json());
+    const r = await api("mediaItems?sessionId=" + encodeURIComponent(s.id) + "&pageSize=100" + (pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : "")).then(r => r.json());
     items = items.concat(r.mediaItems || []);
     pageToken = r.nextPageToken || "";
   } while (pageToken);
